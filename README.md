@@ -4,6 +4,8 @@
 
 ROUNDTRIP is a double-kettlebell training companion for Hevy. Start with the workout you planned, record only what changed, then review and save one private workout with separate histories for cleans, presses and squats.
 
+**[Open ROUNDTRIP](https://roundtrip-production-404b4ae8.up.railway.app/)** · **[Watch the 65-second demo on YouTube](https://www.youtube.com/watch?v=j7ehNWV5_WA)**
+
 [Try the walkthrough](#try-the-walkthrough) · [See what reached Hevy](#what-reached-hevy) · [Compare sessions](#same-work-ten-minutes-faster) · [Run locally](#run-locally) · [Privacy](https://chizzydev.github.io/roundtrip-privacy/)
 
 ## Would you log 57 sets by hand?
