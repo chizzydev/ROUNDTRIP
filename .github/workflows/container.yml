@@ -1,0 +1,65 @@
+name: Verify Linux container
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Build production image
+        run: docker build -t roundtrip:check .
+      - name: Check health and SQLite across container replacement
+        shell: bash
+        run: |
+          set -euo pipefail
+          export RT_KEY="$(openssl rand -base64 32)"
+          volume="$(docker volume create)"
+          launch() {
+            docker run -d --name rt-check --network none --mount "type=volume,source=$volume,target=/data" \
+              -e PORT=8091 -e RT_KEY -e RT_REQUIRE_HEVY=yes -e RT_ACCESS_APPROVED=yes \
+              -e RT_ORIGIN=https://judge.example -e HEVY_REDIRECT=https://judge.example/callback \
+              -e RT_NOTICE_URL=https://judge.example/privacy -e RT_CONTACT=fixture \
+              -e HEVY_CLIENT_ID=fixture -e HEVY_CLIENT_SECRET=fixture roundtrip:check
+            for attempt in {1..45}; do
+              if [[ "$(docker inspect -f '{{.State.Health.Status}}' rt-check)" == healthy ]]; then
+                docker exec rt-check sh -c 'test "$(id -u)" != 0 && test -w /data'
+                docker exec rt-check node -e '
+                  (async () => {
+                    const base = "http://127.0.0.1:8091";
+                    const health = await (await fetch(base + "/health")).json();
+                    if (!health.ok || !health.configured) throw Error("Database unavailable");
+                    for (const path of ["/", "/privacy", "/notice.html"]) {
+                      const page = await fetch(base + path);
+                      if (!page.ok || !(await page.text()).includes("ROUNDTRIP")) throw Error(path);
+                    }
+                    console.log("Healthy on custom port, configured database, non-root, writable volume and routes OK");
+                  })()'
+                return 0
+              fi
+              sleep 2
+            done
+            docker logs rt-check
+            return 1
+          }
+          launch
+          docker exec rt-check node --input-type=module -e '
+            import {store} from "./server/store.ts";
+            const ledger = store(process.env.RT_DATABASE, Buffer.from(process.env.RT_KEY, "base64"));
+            ledger.put("fixture", "test", "", {value: 57}, 600000);
+            ledger.db.close();'
+          docker stop rt-check
+          docker rm rt-check
+          launch
+          docker exec rt-check node --input-type=module -e '
+            import {store} from "./server/store.ts";
+            const ledger = store(process.env.RT_DATABASE, Buffer.from(process.env.RT_KEY, "base64"));
+            if (ledger.get("fixture", "test")?.value !== 57) throw Error("Lost record");
+            ledger.db.close();
+            console.log("Encrypted SQLite record recovered after replacement");'
+          docker stop rt-check
+          docker rm rt-check
+          docker volume rm "$volume"
