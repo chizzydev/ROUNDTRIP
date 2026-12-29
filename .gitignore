@@ -1,0 +1,15 @@
+node_modules
+.next
+.env*
+*.tsbuildinfo
+next-env.d.ts
+qa/
+
+.next-rc/
+.next-m5/
+.next-m6/
+.next-m6b/
+.next-m7/
+*.db*
+*.sqlite*
+*.pem

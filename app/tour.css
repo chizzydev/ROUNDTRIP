@@ -1,0 +1,347 @@
+.guide .startTour {
+  flex: none;
+  width: max-content;
+  background: var(--lime);
+  color: var(--ink);
+  padding: 0 12px;
+  display: inline-flex;
+  flex-direction: row;
+  min-height: 40px;
+  border-radius: 22px;
+  white-space: nowrap;
+  margin: 3px 10px 3px 0;
+}
+.guide .startTour:hover {
+  background: #bce451;
+}
+.startTour span {
+  font-size: 11px;
+}
+.guide > span {
+  display: flex;
+  align-items: center;
+  line-height: 1.35;
+}
+.result {
+  color: var(--ink);
+  padding: 14px;
+  border-left: 4px solid var(--pine);
+  background: #eef4e1;
+  border-radius: 10px;
+  margin-block: 12px;
+}
+.result.waiting {
+  border-color: #906112;
+  background: #fff6d9;
+}
+.result.attention {
+  border-color: #993a21;
+  background: #fff1e3;
+}
+.result .outline {
+  color: var(--ink);
+  border-color: var(--ink);
+  margin-top: 10px;
+}
+.result.attention h3 {
+  color: #8c311d;
+}
+.result.waiting h3 {
+  color: #704700;
+}
+.result h3 {
+  color: var(--pine);
+  margin: 0;
+}
+main[data-step="3"] .receipt {
+  display: none;
+}
+.tour {
+  padding: 8px 0 0;
+}
+.tourNav,
+.tourLead,
+.tourButtons,
+.meter,
+.tourTotals,
+.tourTotals > div {
+  display: flex;
+  align-items: center;
+}
+.tourNav b,
+.tourTotals span {
+  font-size: 12px;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+.tourNav b {
+  color: var(--pine);
+}
+.meter {
+  gap: 4px;
+  margin: 0 auto 0 16px;
+}
+.meter i {
+  width: 24px;
+  height: 5px;
+  background: #c8d1c5;
+  border-radius: 4px;
+}
+.meter i[data-lit="true"] {
+  background: var(--pine);
+}
+.tourNav button,
+.tourButtons button:first-child {
+  min-width: 44px;
+}
+.tourLead {
+  justify-content: space-between;
+  gap: 12px;
+  margin: 6px 0 19px;
+}
+.tourLead h1 {
+  font-size: clamp(38px, 5.2cqw, 64px);
+  line-height: 1;
+  margin: 0 0 7px;
+}
+.tourLead p {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.4;
+  max-width: 66ch;
+}
+.tourButtons {
+  flex-shrink: 0;
+  gap: 8px;
+}
+.tourButtons .solid {
+  min-width: 205px;
+  min-height: 52px;
+}
+.tourTotals {
+  border-block: 1px solid var(--rule);
+  padding: 11px 0;
+  gap: 16px;
+  justify-content: space-between;
+}
+.tourTotals > div {
+  flex: 1;
+  gap: 12px;
+  line-height: 1.12;
+}
+.tourTotals > div + div {
+  border-left: 1px solid var(--rule);
+  padding-left: 24px;
+}
+.tourTotals strong {
+  font: 700 36px/1 "Barlow Condensed";
+  white-space: nowrap;
+}
+.tourTotals small {
+  font-weight: 700;
+  color: #90391e;
+}
+main[data-step] .transform {
+  margin-bottom: 8px;
+}
+main[data-step="3"] .tour {
+  margin-bottom: 12px;
+}
+@media (max-width: 950px) {
+  .tourLead {
+    display: block;
+    margin-bottom: 10px;
+  }
+  .tourButtons {
+    margin-top: 10px;
+  }
+  .tourButtons .solid {
+    flex: 1;
+    min-height: 44px;
+  }
+  .tourTotals > div {
+    flex-direction: column;
+    gap: 3px;
+  }
+  .tourTotals > div + div {
+    padding-left: 6px;
+  }
+  .tourTotals {
+    gap: 4px;
+    padding: 8px 0;
+  }
+  .tourTotals span {
+    font-size: 10px;
+  }
+  .tourTotals strong {
+    font-size: 28px;
+  }
+  .tourTotals small {
+    font-size: 11px;
+  }
+  .tourLead h1 {
+    font-size: clamp(30px, 7cqw, 44px);
+  }
+  .tourLead p {
+    font-size: 14px;
+  }
+  .meter {
+    margin-left: 6px;
+    gap: 2px;
+  }
+  .meter i {
+    width: 10px;
+  }
+  .tourNav b {
+    font-size: 10px;
+  }
+  .tourNav button {
+    padding: 4px;
+  }
+}
+@media (max-width: 680px) {
+  .guide > span {
+    display: flex;
+    gap: 4px;
+  }
+  .guide > span > span {
+    font-size: 12px;
+  }
+  .guide > span > .startTour {
+    margin-right: 4px;
+  }
+  main[data-step] .transform {
+    display: block;
+  }
+  main[data-step] .transform > :not(.histories) {
+    display: none;
+  }
+  main[data-step] .transform .histories {
+    display: flex;
+    gap: 12px;
+    border: 0;
+    padding: 0;
+  }
+  main[data-step] .transform .histories button {
+    min-height: 38px;
+  }
+  main[data-step] .transform .histories button span:first-child {
+    display: flex;
+  }
+  main[data-step] .top {
+    display: none;
+  }
+  main[data-step="3"] .top {
+    display: flex;
+  }
+  main[data-step] article {
+    padding-top: 8px;
+  }
+  main[data-step] .tourLead p {
+    line-height: 1.35;
+  }
+  main[data-step] .maphead {
+    margin: 0 0 3px;
+  }
+  main[data-step] .tourTotals small {
+    font-family: "Inter Variable", Arial, sans-serif;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+  .guide > span > span {
+    display: block;
+  }
+  .guide .startTour {
+    margin: 4px 6px 4px 0;
+    min-height: 44px;
+    padding: 0 10px;
+  }
+  .guide .customStart {
+    margin: 0;
+  }
+  .tour {
+    padding: 0;
+  }
+  .tourLead {
+    margin-top: 0;
+  }
+  .tourLead h1 {
+    letter-spacing: -0.02em;
+  }
+  main[data-step] .stats.dock {
+    position: static;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes recount {
+    from {
+      opacity: 0.25;
+      transform: translateY(6px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes point {
+    0% {
+      transform: scale(0.91);
+      box-shadow: 0 0 0 0 #d4f86b;
+    }
+    45% {
+      transform: scale(1.04);
+      box-shadow: 0 0 0 4px #d4f86b;
+    }
+    100% {
+      transform: none;
+    }
+  }
+  @keyframes linkSet {
+    from {
+      opacity: 0;
+      transform: translateY(-8px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  .tourTotals strong,
+  .tourTotals small {
+    animation: recount 0.36s ease-out both;
+  }
+  .meter i,
+  .spark i {
+    transition:
+      height 0.4s ease,
+      background-color 0.35s;
+  }
+  main[data-step="1"] .cell:nth-child(10),
+  main[data-step="2"] .cell:nth-child(20) {
+    animation: point 0.68s ease-out;
+  }
+  main[data-step="1"] .spark i:nth-child(10) {
+    background: #b53e18;
+    min-height: 2px;
+  }
+  main[data-step="3"] .trace > div {
+    animation: linkSet 0.42s both;
+  }
+  main[data-step="3"] .trace > div:nth-child(2) {
+    animation-delay: 0.13s;
+  }
+  main[data-step="3"] .trace > div:nth-child(3) {
+    animation-delay: 0.26s;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}

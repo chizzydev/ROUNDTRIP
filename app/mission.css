@@ -1,0 +1,440 @@
+main.wrap {
+  container-type: inline-size;
+}
+.welcome h1 {
+  font-size: clamp(40px, 6.2cqw, 76px);
+  letter-spacing: -0.028em;
+  text-wrap: balance;
+}
+.welcome p {
+  max-width: 690px;
+  line-height: 1.4;
+}
+.welcome .bells {
+  width: 21%;
+}
+.guide {
+  font-size: 15px;
+}
+.transform {
+  display: grid;
+  align-items: center;
+  grid-template-columns: auto 18px auto 18px auto 1fr;
+  gap: clamp(6px, 1vw, 16px);
+  padding: 12px 0;
+  border-bottom: 1px solid var(--rule);
+  font-weight: 600;
+  font-size: 14px;
+}
+.transform > button,
+.transform > div:not(.histories) {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0;
+  text-align: left;
+}
+.transform > button:first-of-type {
+  color: #993a21;
+}
+.transform > svg {
+  color: var(--pine);
+  width: 17px;
+}
+.transform > button > b,
+.transform > div > b {
+  font: 700 38px/1 "Barlow Condensed";
+}
+.transform button svg {
+  width: 14px;
+}
+.transform .histories {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+  border-left: 1px solid var(--rule);
+  padding-left: 18px;
+}
+.histories small {
+  max-width: 94px;
+  line-height: 1.35;
+  font-size: 11px;
+  color: var(--pine);
+}
+.histories button {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  flex: 1;
+  gap: 5px;
+  text-align: left;
+  font-size: 13px;
+  padding: 3px 5px;
+}
+.histories button > span:first-child {
+  display: flex;
+  justify-content: space-between;
+  gap: 3px;
+}
+.spark {
+  display: flex;
+  gap: 1.5px;
+  height: 16px;
+  align-items: end;
+  background: #dce4d8;
+}
+.spark i {
+  background: #0c5146;
+  flex: 1;
+  min-width: 0;
+}
+.spark i[style*="33."],
+.spark i[style*="50%"],
+.spark i[style*="66."] {
+  background: #a33d22;
+}
+dialog.sessions {
+  width: min(790px, 96vw);
+  max-width: 100%;
+}
+.journal .bar,
+.measures {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.journal .bar button {
+  flex: 1;
+  min-width: 125px;
+  margin: 0;
+  font-size: 14px;
+}
+.picker,
+.pair,
+.builder > div {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.picker label:only-child {
+  grid-column: 1/-1;
+}
+.picker select,
+.builder select {
+  display: block;
+  max-width: 100%;
+  width: 100%;
+  min-width: 0;
+  margin-top: 5px;
+  color: var(--ink);
+}
+.picker label,
+.builder label {
+  min-width: 0;
+  font-size: 14px;
+}
+.compare {
+  padding: 22px;
+}
+.compare h3 {
+  font: 700 clamp(29px, 4vw, 46px)/1 "Barlow Condensed";
+  text-transform: uppercase;
+}
+.measures {
+  margin: 14px 0;
+}
+.measures button {
+  min-height: 42px;
+  font-size: 13px;
+  border: 1px solid #809e8c;
+  color: #fff;
+}
+.measures button[aria-pressed="true"] {
+  background: var(--lime);
+  color: var(--ink);
+}
+.measures button:hover {
+  border-color: var(--lime);
+}
+.track {
+  display: grid;
+  grid-template-columns: 55px 1fr auto;
+  align-items: center;
+  gap: 10px;
+  margin: 9px 0;
+  font-size: 14px;
+}
+.track div {
+  background: #294840;
+  border-radius: 4px;
+  overflow: hidden;
+}
+.track b {
+  height: 21px;
+  display: block;
+  background: var(--lime);
+  transition: width 0.2s;
+}
+.track:first-child b {
+  background: #87b5a8;
+}
+.track strong {
+  min-width: 100px;
+  text-align: right;
+}
+.pair > div {
+  border-top: 1px solid #598375;
+  min-width: 0;
+  padding: 10px 0;
+}
+.pair small,
+.compare > small {
+  letter-spacing: 0.02em;
+  font-size: 11px;
+}
+.miniMap {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 3px;
+  margin-top: 7px;
+}
+.miniMap span {
+  display: grid;
+  place-content: center;
+  background: #3f7162;
+  font:
+    600 11px Inter,
+    sans-serif;
+  border-radius: 3px;
+  min-height: 24px;
+}
+.miniMap .part {
+  background: #ffbc88;
+  color: var(--ink);
+}
+.miniMap .tail,
+.miniMap .skipped {
+  background: transparent;
+  border: 1px dashed #9abaac;
+}
+.compareGrid {
+  margin-top: 14px;
+}
+.builder {
+  margin: 14px 0;
+  border: 1px solid #99aaa0;
+  border-radius: 12px;
+  padding: 12px;
+  min-width: 0;
+}
+.builder legend {
+  font-weight: 700;
+}
+.builder > div {
+  grid-template-columns: repeat(3, 1fr);
+  gap: 7px;
+  margin: 10px 0;
+  align-items: end;
+}
+.builder small {
+  letter-spacing: 0;
+  text-transform: none;
+  line-height: 1.4;
+}
+@container (max-width: 970px) {
+  .transform {
+    grid-template-columns: 1fr 18px 1fr 18px 1fr;
+    gap: 5px;
+  }
+  .transform .histories {
+    grid-column: 1/-1;
+    border: 0;
+    padding: 0;
+  }
+  .transform > button,
+  .transform > div:not(.histories) {
+    justify-content: center;
+  }
+  .histories button {
+    max-width: 27%;
+  }
+  .welcome h1 {
+    font-size: 6.2cqw;
+  }
+}
+@media (max-width: 680px) {
+  .welcome .bells {
+    position: absolute;
+    display: block;
+    top: 52px;
+    right: 0;
+    width: 32%;
+  }
+  .welcome h1 {
+    width: 66%;
+    line-height: 0.97;
+  }
+
+  .welcome {
+    padding: 10px 0;
+  }
+  .welcome h1 {
+    font-size: clamp(33px, 9vw, 58px);
+    margin: 5px 0 8px;
+  }
+  .welcome p {
+    font-size: 14px;
+    min-height: 0;
+  }
+  .guide {
+    font-size: 13px;
+    line-height: 1.35;
+  }
+  .transform {
+    font-size: 12px;
+    padding: 5px 0;
+    gap: 2px;
+    grid-template-columns: 1fr 14px 1fr 14px 1fr;
+  }
+  .transform > button,
+  .transform > div:not(.histories) {
+    flex-direction: column;
+    gap: 1px;
+  }
+  .transform > button > b,
+  .transform > div > b {
+    font-size: 30px;
+  }
+  .transform button svg {
+    display: none;
+  }
+  .histories small {
+    display: none;
+  }
+  .histories button {
+    max-width: none;
+    font-size: 12px;
+    gap: 3px;
+  }
+  .spark {
+    height: 11px;
+    gap: 1px;
+  }
+  .tools {
+    margin: 2px 0;
+  }
+  .miniMap {
+    grid-template-columns: repeat(5, 1fr);
+  }
+  .picker {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .compare {
+    padding: 13px;
+  }
+  .compareGrid {
+    font-size: 12px;
+  }
+  .track {
+    grid-template-columns: 44px 1fr auto;
+    font-size: 12px;
+    gap: 4px;
+  }
+  .track strong {
+    min-width: 77px;
+  }
+  .pair {
+    font-size: 13px;
+    gap: 8px;
+  }
+  .measures button {
+    flex: 1 1 29%;
+    padding: 4px;
+  }
+  .journal .bar button {
+    padding: 6px;
+  }
+  .compare small {
+    font-size: 10px;
+  }
+  .builder select {
+    padding: 6px;
+  }
+  .builder {
+    padding: 7px;
+  }
+  .builder label {
+    font-size: 12px;
+  }
+}
+.guide .customStart {
+  margin-left: auto;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: #8ca695;
+}
+@media (max-width: 1020px) {
+  .guide {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 6px;
+  }
+  .guide > :first-child {
+    grid-column: 1/-1;
+  }
+  .guide .customStart {
+    margin-left: 0;
+  }
+}
+@media (min-width: 951px) {
+  .intro.welcome {
+    padding: 12px 0 7px;
+  }
+  .welcome h1 {
+    font-size: clamp(42px, 5.3cqw, 66px);
+    margin: 4px 0 6px;
+    text-wrap: initial;
+  }
+  .welcome p {
+    font-size: 17px;
+    max-width: 740px;
+  }
+  .welcome .bells {
+    width: 17%;
+  }
+  .guide {
+    padding: 0;
+    font-size: 14px;
+  }
+  .guide button {
+    font-size: 14px;
+    padding: 4px;
+  }
+  .transform {
+    padding: 6px 0;
+  }
+  .tools {
+    margin: 0 0 4px;
+  }
+}
+@media (min-width: 951px) and (max-height: 850px) {
+  header .bar {
+    min-height: 60px;
+    height: 62px;
+  }
+  .welcome .bells {
+    width: 14%;
+  }
+  .welcome h1 {
+    font-size: 4.9cqw;
+  }
+  .intro.welcome {
+    padding: 5px 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .track b {
+    transition: none;
+  }
+}

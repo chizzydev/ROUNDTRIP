@@ -1,0 +1,392 @@
+header {
+  background: #f6f4ea;
+}
+header .solid {
+  border-radius: 40px;
+}
+.logo svg {
+  transform: rotate(-5deg);
+}
+.intro {
+  padding-top: 25px;
+  padding-bottom: 10px;
+}
+.bells {
+  width: 25%;
+}
+.guide {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-block: 1px solid var(--rule);
+  gap: 8px;
+  padding: 4px 0;
+  color: #395349;
+  font-size: 14px;
+}
+.presets {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin: 8px 0;
+}
+.presets button {
+  border: 1px solid var(--rule);
+  min-height: 44px;
+}
+.connection a.solid {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 8px;
+}
+.guide button {
+  color: var(--pine);
+}
+.tools {
+  margin: 4px 0 7px;
+}
+article {
+  padding-top: 18px;
+}
+.top {
+  margin-bottom: 8px;
+}
+.tabs button,
+.cell {
+  transition:
+    transform 0.18s,
+    box-shadow 0.18s;
+}
+.cell.active {
+  box-shadow:
+    inset 0 0 0 2px #122c2726,
+    0 4px 12px #0a211d66;
+}
+.cell:hover,
+.cell:focus-visible {
+  transform: translateY(-2px);
+}
+.cell span i {
+  transition: transform 0.2s;
+}
+.trace > div,
+.hit {
+  animation: reveal 0.18s ease-out;
+}
+.trace strong {
+  color: #d4f86b;
+}
+.trace div {
+  border-left: 3px solid #d4f86b;
+}
+.reviewing .bells {
+  max-width: 180px;
+}
+.reviewing h1 {
+  font-size: clamp(44px, 5vw, 68px);
+}
+.reviewing .receipt {
+  padding: 12px 0;
+  gap: 8px;
+}
+.receipt .solid,
+.receipt .outline {
+  min-height: 44px;
+  margin: 0;
+}
+.receipt .link {
+  min-height: 36px;
+}
+.receipt > .note {
+  margin: 0;
+}
+.seal {
+  color: var(--pine);
+  font-weight: 750;
+}
+.lifts details {
+  border: 1px solid #46675e;
+  border-radius: 12px;
+  padding: 14px;
+}
+.lifts summary {
+  min-height: 48px;
+}
+.export,
+.connection,
+.journal,
+.clockPanel,
+.mappingField {
+  width: 100%;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+pre {
+  white-space: pre-wrap;
+  font: 12px/1.6 monospace;
+  overflow: auto;
+  max-height: 36vh;
+}
+dialog.sessions,
+dialog.connect {
+  width: min(550px, 96vw);
+}
+dialog[open] {
+  animation: reveal 0.2s ease-out;
+}
+dialog > section > .bar:first-child {
+  position: sticky;
+  top: -1px;
+  background: #f6f4ea;
+  z-index: 2;
+  border-bottom: 1px solid var(--rule);
+  margin-bottom: 10px;
+}
+dialog > section {
+  padding-top: 6px;
+}
+dialog input,
+dialog select {
+  accent-color: var(--pine);
+}
+@keyframes reveal {
+  from {
+    translate: 0 5px;
+  }
+  to {
+    translate: 0 0;
+  }
+}
+.exception,
+.compare,
+.result,
+.dial {
+  background: var(--ink);
+  color: #f6f4ea;
+  border-radius: 14px;
+  padding: 16px;
+  margin: 12px 0;
+}
+.exception div,
+.compareGrid {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 10px;
+}
+.exception small,
+.compare small,
+.result h3 {
+  color: var(--lime);
+}
+.exception div {
+  padding: 3px 0;
+}
+.exception {
+  font-size: 14px;
+}
+.round .option {
+  margin: 3px 0;
+  min-height: 45px;
+}
+.round .option[aria-pressed="true"] {
+  background: var(--lime);
+}
+.compareGrid {
+  grid-template-columns: 1fr auto auto;
+  gap: 0 13px;
+  font-size: 14px;
+}
+.compareGrid > div {
+  display: contents;
+}
+.compareGrid > div > * {
+  border-top: 1px solid #46675e;
+  padding: 7px 0;
+}
+.compareGrid b {
+  text-align: right;
+}
+.compareGrid > span {
+  font-size: 12px;
+  color: #d0e0d6;
+  padding: 8px 0;
+}
+.compare h3 {
+  margin: 8px 0;
+  font-size: 23px;
+  letter-spacing: -0.7px;
+}
+.compare p,
+.result p {
+  font-size: 13px;
+  margin: 9px 0 0;
+}
+.journalRow {
+  border-bottom: 1px solid var(--rule);
+  padding: 12px 0;
+}
+.journalRow button:last-child {
+  float: right;
+}
+.mappingField {
+  margin: 12px 0;
+}
+.mappingField select {
+  width: 100%;
+  margin-top: 6px;
+}
+.note {
+  border-left: 3px solid var(--pine);
+  padding: 10px 14px;
+  background: #e5ebdd;
+  font-size: 14px;
+}
+a {
+  color: var(--pine);
+  text-underline-offset: 3px;
+}
+.clockPanel {
+  text-align: center;
+}
+.dial {
+  aspect-ratio: 1;
+  border-radius: 50%;
+  padding: 7px;
+  max-width: 265px;
+  margin: 16px auto;
+}
+.dial > div {
+  border-radius: 50%;
+  background: var(--ink);
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+}
+.dial strong {
+  font:
+    700 clamp(54px, 13vw, 84px)/1.2 "Barlow Condensed",
+    sans-serif;
+  color: var(--lime);
+}
+.clockPanel label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 10px 0;
+}
+.clockPanel label input[type="number"] {
+  width: 100px;
+}
+.clockPanel .option {
+  justify-content: center;
+  background: var(--lime);
+}
+.privacy {
+  max-width: 680px;
+  margin: auto;
+  padding: 40px 20px;
+}
+.privacy h1 {
+  font-size: 60px;
+}
+.privacy p {
+  margin: 16px 0 24px;
+}
+@media (min-width: 950px) {
+  .reviewing .receipt {
+    display: grid;
+    grid-template-columns: 1.35fr 1fr;
+    column-gap: 34px;
+    align-items: center;
+  }
+  .receipt > * {
+    grid-column: 1;
+  }
+  .receipt > .export {
+    grid-area: 1/2/10/3;
+  }
+  .receipt > .note {
+    grid-area: 2/2/5/3;
+  }
+  .receipt > .solid {
+    grid-column: 1;
+  }
+  .receipt .export {
+    padding: 16px;
+    border: 1px solid #8d9d93;
+    border-radius: 14px;
+  }
+  .export p {
+    margin: 8px 0;
+  }
+}
+@media (max-width: 680px) {
+  .guide {
+    font-size: 12px;
+  }
+  .guide button {
+    font-size: 12px;
+    padding: 0;
+    min-width: 82px;
+    flex-direction: column;
+    gap: 1px;
+  }
+  .guide svg.lucide {
+    display: none;
+  }
+  .intro {
+    padding: 10px 0;
+  }
+  .maphead {
+    margin-top: 0;
+  }
+  .cell {
+    min-height: 61px;
+  }
+  .grid {
+    gap: 4px;
+  }
+  .compareGrid {
+    gap: 0 6px;
+    font-size: 13px;
+  }
+  .reviewing .receipt {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .reviewing .receipt .link {
+    justify-content: flex-start;
+  }
+  .reviewing .receipt p {
+    font-size: 13px;
+  }
+  .round .option {
+    font-size: 14px;
+  }
+  .exception {
+    padding: 10px 12px;
+  }
+  dialog.sessions,
+  dialog.connect {
+    width: 100%;
+  }
+  dialog section {
+    padding-bottom: calc(16px + env(safe-area-inset-bottom));
+  }
+  .dial {
+    max-width: 200px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *:before,
+  *:after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

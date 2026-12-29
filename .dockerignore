@@ -1,0 +1,13 @@
+**
+!package.json
+!package-lock.json
+!tsconfig.json
+!next.config.mjs
+!core.ts
+!contract.ts
+!app/
+!app/**
+!server/
+!server/**
+!public/
+!public/notice.html
