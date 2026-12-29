@@ -36,7 +36,15 @@ export default function Privacy() {
         profile may be able to read local records. Downloads remain on your
         device. We use no advertising or analytics.
       </p>
-      <h2>Connecting Hevy</h2>
+      <h2>Hosting</h2>
+      <p>
+        The public guest app runs on Railway in Amsterdam, Netherlands. The operator
+        administers it from Nigeria. Railway processes technical request data to
+        deliver and secure the site. Routing and support may involve other countries,
+        including the United States. Guest workouts stay in this browser.
+        See the full notice for providers, logs and your rights.
+      </p>
+      <h2>Connecting Hevy in the private test</h2>
       <p>
         With your explicit consent we use your account identity, exercise
         choices, training details and workout and exercise history to send the
@@ -74,8 +82,7 @@ export default function Privacy() {
         permitted and expressly requested. We do not sell your data, use it for
         training models or compare you to other people. Local evaluation uses
         the operator’s machine. Hevy may process data abroad. GitHub Pages hosts
-        only the public notice. We will update this notice before hosting the
-        application publicly.
+        only the public notice. The public guest app has Hevy sign-in disabled.
       </p>
     </main>
   );
