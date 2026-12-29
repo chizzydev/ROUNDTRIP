@@ -52,8 +52,7 @@ export function useAccount() {
   const [user, set] = useState<Account>({ ready: false }),
     [message, tell] = useState(""),
     [busy, wait] = useState(false);
-  const lock = useRef(false),
-    [link, offer] = useState("");
+  const lock = useRef(false);
   async function run(
     op: string,
     body: object = {},
@@ -67,13 +66,8 @@ export function useAccount() {
       const r = await request(op, user.account, body);
       if (op === "connect") {
         if (!r.url) throw Error("Connection unavailable.");
-        offer(r.url);
-        tell(
-          "Open Hevy below. After consent, return here and refresh your connection.",
-        );
       } else if (["status", "disconnect", "clear"].includes(op)) {
         set(r);
-        if (r.account || op !== "status") offer("");
       } else if (op === "map")
         set({ ...user, map: r.map, mappingKey: r.mappingKey });
       done?.(r);
@@ -101,16 +95,64 @@ export function useAccount() {
   const init = useEffectEvent(() => run("status"));
   useEffect(() => {
     void init();
-    if (location.hash === "#declined")
-      tell(
-        "Consent was declined or expired. Your original tab still has the draft.",
+    const messages = new Map([
+      ["declined", "Hevy reported that access was declined."],
+      [
+        "session",
+        "The sign-in cookie was missing or the callback address changed. Use the same browser and allow cookies.",
+      ],
+      [
+        "stale",
+        "This sign-in link expired, was replaced or could not be verified. Use only the newest link within three minutes.",
+      ],
+      [
+        "client",
+        "Hevy rejected the app credentials. The operator needs to check the registered client ID and secret.",
+      ],
+      ["grant", "Hevy rejected the one-time code. Use a fresh link."],
+      [
+        "limited",
+        "Hevy is limiting requests. Wait a few minutes before trying again.",
+      ],
+      ["provider", "Hevy could not complete authorization. Try again later."],
+      [
+        "network",
+        "ROUNDTRIP could not reach Hevy to finish signing in. Check the server connection.",
+      ],
+      [
+        "exchange",
+        "Hevy rejected the sign-in exchange. If it happens again, ask the operator to check the app settings.",
+      ],
+      [
+        "response",
+        "ROUNDTRIP could not verify Hevy’s response. Contact the operator.",
+      ],
+      [
+        "account",
+        "This private build is restricted to the designated test account. Check which account is signed in on Hevy.",
+      ],
+      [
+        "storage",
+        "ROUNDTRIP could not store the session. Ask the operator to check local storage.",
+      ],
+    ]);
+    const result = location.hash.slice(1);
+    const failure = messages.get(result);
+    if (failure || result === "connected") {
+      history.replaceState(
+        history.state,
+        "",
+        location.pathname + location.search,
       );
-    if (location.hash === "#connected")
       tell(
-        "Connected. Return to your original tab and refresh your connection.",
+        failure
+          ? failure +
+              " Return to the original tab and use Connect Hevy to start again."
+          : "Authorization returned. Refresh the connection in the original tab.",
       );
+    }
   }, []);
-  return { user, message, busy, run, tell, link };
+  return { user, message, busy, run, tell };
 }
 function Feedback({ c }: { c: Connection }) {
   return (
@@ -218,7 +260,13 @@ export function AccountPanel({
     [ids, pick] = useState(["", "", ""]),
     [records, list] = useState<Receipt[]>(),
     [agree, accept] = useState(false),
-    [transfer, permit] = useState(false);
+    [transfer, permit] = useState(false),
+    [link, offer] = useState("");
+  useEffect(() => {
+    if (!link) return;
+    const timer = window.setTimeout(() => offer(""), 180000);
+    return () => window.clearTimeout(timer);
+  }, [link]);
   function refresh(r: { options: Template[] }) {
     choose(r.options);
     pick(
@@ -249,54 +297,89 @@ export function AccountPanel({
           </a>
           {user.ready ? (
             <>
-              <label className="check">
+              <label className="consentChoice">
                 <input
                   type="checkbox"
+                  disabled={busy}
                   checked={agree}
-                  onChange={(e) => accept(e.target.checked)}
+                  onChange={(e) => {
+                    offer("");
+                    accept(e.target.checked);
+                  }}
                 />
-                I explicitly consent to ROUNDTRIP processing my identity and
-                potentially sensitive training data to match exercises, send
-                approved workouts, verify histories and prevent duplicates.
-                Mappings and receipts stay for up to 30 days. I can withdraw in
-                My Hevy → Disconnect or by email.
+                <span>
+                  <strong>Training data</strong>I explicitly consent to
+                  ROUNDTRIP processing my identity and potentially sensitive
+                  training data to match exercises, send approved workouts,
+                  verify histories and prevent duplicates. Mappings and receipts
+                  stay for up to 30 days. I can withdraw in My Hevy → Disconnect
+                  or by email.
+                </span>
               </label>
-              <label className="check">
+              <label className="consentChoice">
                 <input
                   type="checkbox"
+                  disabled={busy}
                   checked={transfer}
-                  onChange={(e) => permit(e.target.checked)}
+                  onChange={(e) => {
+                    offer("");
+                    permit(e.target.checked);
+                  }}
                 />
-                I consent to transfers to Hevy outside Nigeria for this
-                connection. Other countries may have weaker protections, broader
-                government access or limited remedies. I can use the guest tools
-                without agreeing.
+                <span>
+                  <strong>International transfers</strong>I consent to transfers
+                  to Hevy outside Nigeria for this connection. Other countries
+                  may have weaker protections, broader government access or
+                  limited remedies. I can use the guest tools without agreeing.
+                </span>
               </label>
-              <button
-                type="button"
-                className="solid"
-                disabled={busy || !agree || !transfer}
-                onClick={() =>
-                  run("connect", { consent: "local-v1", transfer: true })
-                }
-              >
-                Continue to Hevy ↗
-              </button>
-              {c.link && (
-                <a
+              <p className="consentHint" role="status">
+                {link
+                  ? "Authorize within 3 minutes, then return here and refresh your connection."
+                  : !agree && !transfer
+                    ? "Select both boxes to connect. You can continue as a guest without agreeing."
+                    : !agree
+                      ? "Select Training data to continue."
+                      : !transfer
+                        ? "Select International transfers to continue."
+                        : "Both selected. Continue to get your Hevy sign-in link."}
+              </p>
+              {link ? (
+                <>
+                  <a
+                    className="solid"
+                    target="_blank"
+                    rel="noreferrer"
+                    href={link}
+                  >
+                    Authorize on Hevy ↗
+                  </a>
+                  <button type="button" onClick={() => offer("")}>
+                    Start over
+                  </button>
+                </>
+              ) : (
+                <button
+                  type="button"
                   className="solid"
-                  target="_blank"
-                  rel="noreferrer"
-                  href={c.link}
+                  disabled={busy || !agree || !transfer}
+                  onClick={() =>
+                    run(
+                      "connect",
+                      { consent: "local-v1", transfer: true },
+                      (r) => offer(r.url || ""),
+                    )
+                  }
                 >
-                  Authorize on Hevy ↗
-                </a>
+                  Continue to Hevy ↗
+                </button>
               )}
             </>
           ) : (
             <p className="note">
-              Guest mode. Hevy sign-in is unavailable here. You can still inspect
-              every set, download a summary and keep sessions on this device.
+              Guest mode. Hevy sign-in is unavailable here. You can still
+              inspect every set, download a summary and keep sessions on this
+              device.
             </p>
           )}
         </>

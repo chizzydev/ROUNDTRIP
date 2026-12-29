@@ -38,6 +38,13 @@ const gateway = bridge(
     testUsername: "simulation",
   },
   async (url, options) => {
+    if (url === "https://hevy.com/api/token" && fault === "network")
+      throw Error("offline");
+    if (url === "https://hevy.com/api/token" && fault === "client")
+      return Response.json(
+        { error: "invalid_client", error_description: "never expose" },
+        { status: 401 },
+      );
     if (url === "https://hevy.com/api/token")
       return Response.json({
         token_type: "Bearer",
@@ -227,10 +234,50 @@ try {
   await click("Connect Hevy");
   const proceed = b("Continue to Hevy ↗");
   assert.equal(await proceed.isEnabled(), false);
-  await p.getByRole("checkbox", { name: /explicitly consent/ }).check();
+  const dataBox = p.getByRole("checkbox", { name: /explicitly consent/ });
+  const transferBox = p.getByRole("checkbox", { name: /consent to transfers/ });
+  const originalSize = p.viewportSize();
+  for (const width of [320, 390, 1180]) {
+    await p.setViewportSize({ width, height: 844 });
+    for (const box of [dataBox, transferBox]) {
+      const bounds = await box.boundingBox();
+      assert.ok(bounds.width >= 26 && bounds.height >= 26);
+      assert.equal(await box.isChecked(), false);
+    }
+    assert.ok(
+      await p
+        .locator(".connection")
+        .evaluate((el) => el.scrollWidth <= el.clientWidth),
+    );
+    await p.getByText("Training data", { exact: true }).click();
+    assert.ok(await dataBox.isChecked());
+    assert.equal(await proceed.isEnabled(), false);
+    await transferBox.focus();
+    await transferBox.press("Space");
+    assert.ok(await proceed.isEnabled());
+    await transferBox.press("Space");
+    assert.equal(await proceed.isEnabled(), false);
+    await dataBox.uncheck();
+    if (width === 390) {
+      await p
+        .locator(".consentChoice")
+        .first()
+        .evaluate((el) => el.scrollIntoView({ block: "start" }));
+      await p.waitForTimeout(400);
+      await p.screenshot({ path: "qa/consent390.png" });
+    }
+  }
+  await p.setViewportSize(originalSize);
+  await dataBox.check();
   assert.equal(await proceed.isEnabled(), false);
   await p.getByRole("checkbox", { name: /consent to transfers/ }).check();
   assert.equal(await proceed.isEnabled(), true);
+  await proceed.click();
+  const authorizeLink = p.getByRole("link", { name: /Authorize on Hevy/ });
+  await authorizeLink.waitFor();
+  await dataBox.uncheck();
+  assert.equal(await authorizeLink.count(), 0);
+  assert.equal(await proceed.isEnabled(), false);
   await click("Close");
   const refused = await consent();
   assert.match(
@@ -241,13 +288,23 @@ try {
     ).headers().location,
     /declined/,
   );
+  for (fault of ["network", "client"]) {
+    assert.equal(await cb(await consent()), origin + "/#" + fault);
+  }
+  fault = "";
+  await p.goto("about:blank");
+  await p.goto(origin + "/#client");
+  await p
+    .getByText(/Hevy rejected the app credentials/)
+    .first()
+    .waitFor({ timeout: 5000 });
   identity = "wrong";
-  assert.match(await cb(await consent()), /declined/);
+  assert.match(await cb(await consent()), /account/);
   identity = "demo";
   const state = await consent();
-  assert.match(await cb("invalid"), /declined/);
+  assert.match(await cb("invalid"), /stale/);
   assert.match(await cb(state), /connected/);
-  assert.match(await cb(state), /declined/);
+  assert.match(await cb(state), /stale/);
   await reload();
   await click("My Hevy");
   await click("Choose exercise histories");

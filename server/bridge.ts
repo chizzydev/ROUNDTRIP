@@ -61,13 +61,14 @@ export function bridge(
         ?.slice(cookie.length + 1) || "";
     const callback = url.pathname === target.pathname;
     let stage = "callback";
+    let reason = "session";
     const finish = (ok: boolean) => {
       if (!ok && c.testUsername && c.origin.startsWith("http://127.0.0.1:"))
         console.warn(
           "Private connection stopped at " + stage + ". No workout sent.",
         );
       res.writeHead(303, {
-        Location: c.origin + "/#" + (ok ? "connected" : "declined"),
+        Location: c.origin + "/#" + (ok ? "connected" : reason),
       });
       res.end();
     };
@@ -81,6 +82,7 @@ export function bridge(
         if (req.method !== "GET" || req.headers.host !== target.host || !sid)
           return finish(false);
         stage = "one-use challenge or provider consent";
+        reason = "stale";
         const q = url.searchParams;
         const state = db.tx(() => {
           const s = db.get("state", hash);
@@ -89,8 +91,18 @@ export function bridge(
           db.remove("state", hash);
           return true;
         });
-        if (!state || q.has("error") || q.getAll("code").length !== 1)
+        if (!state) return finish(false);
+        if (q.has("error") || q.getAll("code").length !== 1 || !q.get("code")) {
+          const error = q.get("error");
+          reason =
+            error === "access_denied"
+              ? "declined"
+              : error === "invalid_client"
+                ? "client"
+                : "provider";
           return finish(false);
+        }
+        reason = "network";
         stage = "token exchange";
         const token = await send("https://hevy.com/api/token", {
           method: "POST",
@@ -105,8 +117,20 @@ export function bridge(
         });
         if (!token.ok) {
           stage += " (HTTP " + token.status + ")";
+          const body = await token.json().catch(() => null);
+          reason =
+            body?.error === "invalid_client"
+              ? "client"
+              : body?.error === "invalid_grant"
+                ? "grant"
+                : token.status === 429
+                  ? "limited"
+                  : token.status >= 500
+                    ? "provider"
+                    : "exchange";
           return finish(false);
         }
+        reason = "response";
         stage = "token response validation";
         const t = z
           .object({
@@ -118,9 +142,11 @@ export function bridge(
             scope: z.string().optional(),
           })
           .parse(await token.json());
+        reason = "account";
         stage = "test account match";
         if (c.testUsername && t.username !== c.testUsername)
           return finish(false);
+        reason = "storage";
         stage = "local session storage";
         const fresh = nonce(),
           ttl = Math.min(3600, t.expires_in) * 1000;
